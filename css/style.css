@@ -2514,3 +2514,62 @@ footer {
 .mobile-dropdown.open .mobile-dropdown-toggle::after {
     content: "−";
 }
+
+ /* VALUES (About page only) */
+
+.about-values {
+    background: #30383e;
+    padding: 130px 10%;
+}
+
+.about-values .values-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    margin-top: 70px;
+}
+
+.about-values .value-card {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 40px;
+    padding: 50px 0;
+    border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.about-values .value-card:last-child {
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.about-values .value-card:not(:last-child) {
+    border-right: none;
+}
+
+.about-values .value-card > span {
+    font-size: 12px;
+    color: #a5aa99;
+}
+
+.about-values .value-card h3 {
+    font-size: 34px;
+    font-weight: 300;
+    margin: 0 0 15px;
+}
+
+.about-values .value-card p {
+    max-width: 650px;
+    color: #b7bdc0;
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+@media (max-width: 900px) {
+    .about-values {
+        padding: 90px 8%;
+    }
+
+    .about-values .value-card {
+        grid-template-columns: 50px 1fr;
+        gap: 20px;
+        padding: 40px 0;
+    }
+}
