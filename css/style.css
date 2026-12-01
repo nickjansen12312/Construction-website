@@ -1115,7 +1115,7 @@ footer {
 .values-grid {
     display: grid;
 
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
 
     margin-top: 70px;
 }
@@ -1126,7 +1126,7 @@ footer {
     border-top: 1px solid rgba(255,255,255,0.2);
 }
 
-.value-card:nth-child(odd) {
+.value-card:not(:last-child) {
     border-right: 1px solid rgba(255,255,255,0.2);
 }
 
@@ -2436,4 +2436,81 @@ footer {
     .safety-image {
         height: 50vh;
     }
+}
+
+/* fix for mobile menu dropdown */
+@media (max-width: 900px) {
+
+    .large-statement p {
+        font-size: 8vw;
+        letter-spacing: 0;
+    }
+
+    .safety-closing h2 {
+        font-size: 13vw;
+    }
+
+    .team-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .team-info h3 {
+        font-size: 26px;
+        overflow-wrap: anywhere;
+    }
+}
+
+/* mobile menu dropdown fix for small screens */
+.mobile-menu {
+    max-height: calc(100vh - 80px);
+    overflow-y: auto;
+}
+
+.mobile-dropdown {
+    display: block;
+    width: 100%;
+}
+
+.mobile-dropdown-toggle {
+    background: none;
+    border: none;
+    border-bottom: 1px solid rgba(95,0,8,1);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    color: #F5F1E8;
+    text-align: left;
+    width: 100%;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.mobile-submenu {
+    display: none;
+    flex-direction: column;
+    background: rgba(0,0,0,0.2);
+}
+
+.mobile-dropdown.open .mobile-submenu {
+    display: flex;
+}
+
+.mobile-submenu a {
+    display: block;
+    width: 100%;
+    padding: 16px 30px 16px 50px;
+    font-weight: normal;
+    border-bottom: 1px solid rgba(95,0,8,1);
+}
+
+/* + becomes − when open */
+.mobile-dropdown.open .mobile-dropdown-toggle span {
+    display: none;
+}
+
+.mobile-dropdown.open .mobile-dropdown-toggle::after {
+    content: "−";
 }

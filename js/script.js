@@ -117,3 +117,10 @@ window.addEventListener("scroll", function () {
     }
 
 });
+
+/* MOBILE DROPDOWNS */
+document.querySelectorAll(".mobile-dropdown-toggle").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+        btn.parentElement.classList.toggle("open");
+    });
+});
