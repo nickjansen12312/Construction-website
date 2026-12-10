@@ -180,15 +180,15 @@ img {
     position: relative;
     z-index: 2;
 
-    margin-left: 18%;
+    margin-left: 15%;
 
-    max-width: 850px;
+    max-width: 880px;
 
     animation: heroFade 1.2s ease;
 }
 
 .hero-content h1 {
-    font-size: clamp(48px, 5vw, 82px);
+    font-size: clamp(48px, 5vw, 70px);
 
     font-weight: 300;
 
