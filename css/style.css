@@ -942,7 +942,7 @@ footer {
             rgba(40,48,54,0.88),
             rgba(40,48,54,0.35)
         ),
-        url("../images/about.jpg");
+        url("../images/MCAA - Brynna Wehner Photography/MEPCLUB-26.jpg");
 
     background-size: cover;
     background-position: center;
@@ -960,7 +960,7 @@ footer {
             rgba(40,48,54,0.88),
             rgba(40,48,54,0.35)
         ),
-        url("../images/hero.jpg");
+        url("../images/MCAA - Brynna Wehner Photography/MEPCLUB-49.jpg");
 
     background-size: cover;
     background-position: center;
@@ -973,7 +973,7 @@ footer {
             rgba(40,48,54,0.88),
             rgba(40,48,54,0.30)
         ),
-        url("../images/project-1.jpg");
+        url("../images/MCAA - Brynna Wehner Photography/MEPCLUB-40.jpg");
 
     background-size: cover;
     background-position: center;
@@ -986,10 +986,10 @@ footer {
             rgba(40,48,54,0.88),
             rgba(40,48,54,0.35)
         ),
-        url("../images/project-2.jpg");
+        url("../images/MCAA - Brynna Wehner Photography/MEPCLUB.jpg");
 
     background-size: cover;
-    background-position: center;
+    background-position: center 48%;
 }
 
 .contact-hero {
@@ -999,7 +999,7 @@ footer {
             rgba(40,48,54,0.90),
             rgba(40,48,54,0.40)
         ),
-        url("../images/project-3.jpg");
+        url("../images/MCAA - Brynna Wehner Photography/MEPCLUB-20.jpg");
 
     background-size: cover;
     background-position: center;
@@ -1903,7 +1903,7 @@ footer {
             rgba(40,48,54,0.88),
             rgba(40,48,54,0.30)
     ),
-    url("../images/culture.jpg");
+    url("../images/MCAA - Brynna Wehner Photography/MEPCLUB-60.jpg");
 }
 
 .awards-hero {
@@ -1912,7 +1912,7 @@ footer {
             rgba(40,48,54,0.88),
             rgba(40,48,54,0.30)
     ),
-    url("../images/awards.jpg");
+    url("../images/MCAA - Brynna Wehner Photography/MEPCLUB-66.jpg");
 }
 
 .safety-hero {
@@ -1921,7 +1921,7 @@ footer {
             rgba(40,48,54,0.88),
             rgba(40,48,54,0.30)
     ),
-    url("../images/safety.jpg");
+    url("../images/MCAA - Brynna Wehner Photography/MEPCLUB-24.jpg");
 }
 
 .team-intro,
@@ -2070,6 +2070,7 @@ footer {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 57%;
 }
 
 .awards-intro {
