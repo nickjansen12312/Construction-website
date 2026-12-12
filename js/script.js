@@ -31,7 +31,10 @@ mobileLinks.forEach(function (link) {
 
 /* SAFETY STATISTICS SCROLL ANIMATION */
 
-const stats = document.querySelectorAll(".stats-section .stat strong");
+const stats = document.querySelectorAll(
+    ".stats-section .stat strong"
+);
+
 const statsSection = document.querySelector(".stats-section");
 
 if (statsSection && stats.length > 0) {
@@ -39,12 +42,15 @@ if (statsSection && stats.length > 0) {
     let statsStarted = false;
 
     function animateStats() {
+
         if (statsStarted) return;
+
         statsStarted = true;
 
         const duration = 2200;
 
         stats.forEach(function (stat) {
+
             const target = Number(stat.dataset.target);
             const decimals = Number(stat.dataset.decimals || 0);
             const prefix = stat.dataset.prefix || "";
@@ -53,6 +59,7 @@ if (statsSection && stats.length > 0) {
             let startTime = null;
 
             function updateNumber(timestamp) {
+
                 if (startTime === null) {
                     startTime = timestamp;
                 }
@@ -62,39 +69,58 @@ if (statsSection && stats.length > 0) {
                     1
                 );
 
-                // Ease out gradually instead of jumping
-                const easedProgress = 1 - Math.pow(1 - progress, 4);
+                // Smooth ease-out animation
+                const easedProgress =
+                    1 - Math.pow(1 - progress, 4);
+
                 const current = target * easedProgress;
 
                 stat.textContent =
                     prefix + current.toFixed(decimals) + suffix;
 
                 if (progress < 1) {
+
                     requestAnimationFrame(updateNumber);
+
                 } else {
+
                     stat.textContent =
                         prefix + target.toFixed(decimals) + suffix;
+
                 }
             }
 
             requestAnimationFrame(updateNumber);
+
         });
     }
 
-    const statsObserver = new IntersectionObserver(function (entries) {
-        if (entries.some(function (entry) {
-            return entry.isIntersecting;
-        })) {
-            animateStats();
-            statsObserver.disconnect();
+    // Start counting only when the stats section
+    // becomes visible while scrolling.
+
+    const statsObserver = new IntersectionObserver(
+        function (entries) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+
+                    animateStats();
+
+                    statsObserver.disconnect();
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.25
         }
-    }, { threshold: 0.25 });
+    );
 
     statsObserver.observe(statsSection);
 }
-
-
-window.addEventListener("scroll", animateStats);
 
 
 /* HEADER BACGROUND ON SCROLL*/
