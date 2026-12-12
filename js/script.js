@@ -29,69 +29,68 @@ mobileLinks.forEach(function (link) {
 });
 
 
-/*STATISTICS Scroll*/
+/* SAFETY STATISTICS SCROLL ANIMATION */
 
-const stats = document.querySelectorAll(".stat strong");
+const stats = document.querySelectorAll(".stats-section .stat strong");
+const statsSection = document.querySelector(".stats-section");
 
-let statsStarted = false;
+if (statsSection && stats.length > 0) {
 
+    let statsStarted = false;
 
-function animateStats() {
-
-    if (statsStarted) return;
-
-    const statsSection = document.querySelector(".stats-section");
-
-    if (!statsSection) return;
-
-    const sectionPosition =
-        statsSection.getBoundingClientRect().top;
-
-    const screenPosition =
-        window.innerHeight * 0.8;
-
-
-    if (sectionPosition < screenPosition) {
-
+    function animateStats() {
+        if (statsStarted) return;
         statsStarted = true;
 
+        const duration = 2200;
 
         stats.forEach(function (stat) {
+            const target = Number(stat.dataset.target);
+            const decimals = Number(stat.dataset.decimals || 0);
+            const prefix = stat.dataset.prefix || "";
+            const suffix = stat.dataset.suffix || "";
 
-            const target = Number(
-                stat.getAttribute("data-target")
-            );
+            let startTime = null;
 
-            let current = 0;
-
-            const increment = target / 60;
-
-
-            function updateNumber() {
-
-                current += increment;
-
-                if (current >= target) {
-
-                    stat.textContent = target + "+";
-
-                    return;
-
+            function updateNumber(timestamp) {
+                if (startTime === null) {
+                    startTime = timestamp;
                 }
 
+                const progress = Math.min(
+                    (timestamp - startTime) / duration,
+                    1
+                );
+
+                // Ease out gradually instead of jumping
+                const easedProgress = 1 - Math.pow(1 - progress, 4);
+                const current = target * easedProgress;
+
                 stat.textContent =
-                    Math.floor(current) + "+";
+                    prefix + current.toFixed(decimals) + suffix;
 
-                requestAnimationFrame(updateNumber);
-
+                if (progress < 1) {
+                    requestAnimationFrame(updateNumber);
+                } else {
+                    stat.textContent =
+                        prefix + target.toFixed(decimals) + suffix;
+                }
             }
 
-            updateNumber();
-
+            requestAnimationFrame(updateNumber);
         });
-
     }
 
+    const statsObserver = new IntersectionObserver(function (entries) {
+        if (entries.some(function (entry) {
+            return entry.isIntersecting;
+        })) {
+            animateStats();
+            statsObserver.disconnect();
+        }
+    }, { threshold: 0.25 });
+
+    statsObserver.observe(statsSection);
 }
 
 
@@ -124,3 +123,5 @@ document.querySelectorAll(".mobile-dropdown-toggle").forEach(function (btn) {
         btn.parentElement.classList.toggle("open");
     });
 });
+
+
